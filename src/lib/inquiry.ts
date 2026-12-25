@@ -67,7 +67,3 @@ export function stockSamplesInquiry(): InquiryLink {
     ].join('\n'),
   );
 }
-
-export function emailLink(): InquiryLink {
-  return mailto(SITE.subjects.general, generalInquiry().body);
-}

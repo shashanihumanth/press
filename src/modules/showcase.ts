@@ -125,7 +125,9 @@ export function initShowcase(): void {
 
     card.art?.destroy();
     card.artHost.replaceChildren();
-    card.art = mountPosterArt(card.poster.id, card.artHost, artboardFor(format));
+    card.art = mountPosterArt(card.poster.id, card.artHost, artboardFor(format), {
+      reducedMotion: prefersReducedMotion,
+    });
     card.mountedKey = key;
   };
 

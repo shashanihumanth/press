@@ -1,4 +1,4 @@
-import type { ArtGenerator, ArtHandle, Artboard, PosterId } from './types';
+import type { ArtGenerator, ArtHandle, ArtOptions, Artboard, PosterId } from './types';
 import { renderCounterform } from './bauhaus';
 import { renderHerbarium } from './botanical';
 import { renderBlueprint } from './blueprint';
@@ -26,6 +26,11 @@ const GENERATORS: Record<PosterId, ArtGenerator> = {
   'contour-study': svgGenerator(renderContourStudy),
 };
 
-export function mountPosterArt(id: PosterId, host: HTMLElement, artboard: Artboard): ArtHandle {
-  return GENERATORS[id](host, artboard);
+export function mountPosterArt(
+  id: PosterId,
+  host: HTMLElement,
+  artboard: Artboard,
+  options: ArtOptions,
+): ArtHandle {
+  return GENERATORS[id](host, artboard, options);
 }

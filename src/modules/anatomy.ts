@@ -1,4 +1,8 @@
-import { renderAnatomyPlates, type PlateKey } from '../art/anatomy-plates';
+import {
+  ANATOMY_PLATE_ORDER,
+  renderAnatomyPlates,
+  type PlateKey,
+} from '../art/anatomy-plates';
 import { gsap, MOTION_ENABLED, ScrollTrigger } from './motion';
 
 type StepKey = 'feed' | 'separate' | 'register';
@@ -9,7 +13,16 @@ interface PlateOffset {
   z: number;
 }
 
-const PLATE_ORDER: readonly PlateKey[] = ['yellow', 'cyan', 'magenta', 'key'];
+const BEATS = {
+  feedStart: 0.06,
+  feedEnd: 0.28,
+  platesIn: 0.28,
+  platesReady: 0.36,
+  separateEnd: 0.62,
+  registerStart: 0.68,
+  registerEnd: 0.86,
+  impressionEnd: 0.92,
+} as const;
 
 const DESKTOP_OFFSETS: Record<PlateKey, PlateOffset> = {
   yellow: { xPercent: -11, yPercent: 9, z: 70 },
@@ -29,45 +42,52 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-export interface ReadoutState {
+interface ReadoutState {
   status: 'FEED' | 'SEPARATE' | 'REGISTER' | 'IMPRESSION' | 'PRINTED';
   pressure: number;
   register: number;
   step: StepKey;
 }
 
-export function readoutAt(progress: number): ReadoutState {
+function readoutAt(progress: number): ReadoutState {
   const p = clamp01(progress);
 
   let pressure = 0;
-  if (p >= 0.06 && p < 0.28) {
-    pressure = Math.round(120 * ((p - 0.06) / 0.22));
-  } else if (p >= 0.28 && p < 0.36) {
-    pressure = Math.round(120 * (1 - (p - 0.28) / 0.08));
-  } else if (p >= 0.86 && p < 0.92) {
-    pressure = Math.round(420 * ((p - 0.86) / 0.06));
-  } else if (p >= 0.92) {
+  if (p >= BEATS.feedStart && p < BEATS.feedEnd) {
+    pressure = Math.round(
+      120 * ((p - BEATS.feedStart) / (BEATS.feedEnd - BEATS.feedStart)),
+    );
+  } else if (p >= BEATS.platesIn && p < BEATS.platesReady) {
+    pressure = Math.round(
+      120 * (1 - (p - BEATS.platesIn) / (BEATS.platesReady - BEATS.platesIn)),
+    );
+  } else if (p >= BEATS.registerEnd && p < BEATS.impressionEnd) {
+    pressure = Math.round(
+      420 * ((p - BEATS.registerEnd) / (BEATS.impressionEnd - BEATS.registerEnd)),
+    );
+  } else if (p >= BEATS.impressionEnd) {
     pressure = 420;
   }
 
   let register = 0;
-  if (p >= 0.36 && p < 0.62) {
-    register = 18 * ((p - 0.36) / 0.26);
-  } else if (p >= 0.62 && p < 0.68) {
+  if (p >= BEATS.platesReady && p < BEATS.separateEnd) {
+    register = 18 * ((p - BEATS.platesReady) / (BEATS.separateEnd - BEATS.platesReady));
+  } else if (p >= BEATS.separateEnd && p < BEATS.registerStart) {
     register = 18;
-  } else if (p >= 0.68 && p < 0.86) {
-    register = 18 * (1 - (p - 0.68) / 0.18);
+  } else if (p >= BEATS.registerStart && p < BEATS.registerEnd) {
+    register =
+      18 * (1 - (p - BEATS.registerStart) / (BEATS.registerEnd - BEATS.registerStart));
   }
 
   let status: ReadoutState['status'] = 'PRINTED';
-  if (p < 0.28) status = 'FEED';
-  else if (p < 0.68) status = 'SEPARATE';
-  else if (p < 0.86) status = 'REGISTER';
-  else if (p < 0.92) status = 'IMPRESSION';
+  if (p < BEATS.feedEnd) status = 'FEED';
+  else if (p < BEATS.registerStart) status = 'SEPARATE';
+  else if (p < BEATS.registerEnd) status = 'REGISTER';
+  else if (p < BEATS.impressionEnd) status = 'IMPRESSION';
 
   let step: StepKey = 'register';
-  if (p < 0.28) step = 'feed';
-  else if (p < 0.68) step = 'separate';
+  if (p < BEATS.feedEnd) step = 'feed';
+  else if (p < BEATS.registerStart) step = 'separate';
 
   return { status, pressure, register, step };
 }
@@ -91,7 +111,7 @@ export function initAnatomy(): void {
 
   const plateMarkup = renderAnatomyPlates({ width: 300, height: 400 });
   platesHost.replaceChildren();
-  const plates = PLATE_ORDER.map((key) => {
+  const plates = ANATOMY_PLATE_ORDER.map((key) => {
     const layer = document.createElement('div');
     layer.className = `anatomy-plate anatomy-plate--${key}`;
     layer.dataset.plate = key;
@@ -111,7 +131,6 @@ export function initAnatomy(): void {
       const isActive = step.dataset.anatomyStep === state.step;
       step.classList.toggle('is-active', isActive);
     }
-    section.dataset.anatomyStage = state.step;
   };
 
   if (!MOTION_ENABLED) {
@@ -144,15 +163,41 @@ export function initAnatomy(): void {
       });
 
       // 0.06–0.28: raw stock slides from the feeder onto the platen.
-      timeline.to(sheet, { xPercent: 0, yPercent: 0, duration: 0.22, ease: 'power2.inOut' }, 0.06);
+      timeline.to(
+        sheet,
+        {
+          xPercent: 0,
+          yPercent: 0,
+          duration: BEATS.feedEnd - BEATS.feedStart,
+          ease: 'power2.inOut',
+        },
+        BEATS.feedStart,
+      );
 
       // 0.28–0.36: the four plates appear and the stage tilts into view.
-      timeline.to(plates, { opacity: 1, duration: 0.08, ease: 'power1.out' }, 0.28);
-      timeline.to(tilt, { rotationX: 6, rotationY: -10, duration: 0.08, ease: 'power2.out' }, 0.28);
+      timeline.to(
+        plates,
+        {
+          opacity: 1,
+          duration: BEATS.platesReady - BEATS.platesIn,
+          ease: 'power1.out',
+        },
+        BEATS.platesIn,
+      );
+      timeline.to(
+        tilt,
+        {
+          rotationX: 6,
+          rotationY: -10,
+          duration: BEATS.platesReady - BEATS.platesIn,
+          ease: 'power2.out',
+        },
+        BEATS.platesIn,
+      );
 
       // 0.36–0.62: plates fan out across X, Y, and Z.
       plates.forEach((plate, index) => {
-        const offset = offsets[PLATE_ORDER[index]!];
+        const offset = offsets[ANATOMY_PLATE_ORDER[index]!];
         timeline.to(
           plate,
           {
@@ -160,16 +205,19 @@ export function initAnatomy(): void {
             yPercent: offset.yPercent,
             z: offset.z,
             force3D: true,
-            duration: 0.26,
+            duration: BEATS.separateEnd - BEATS.platesReady,
             ease: 'power2.inOut',
           },
-          0.36,
+          BEATS.platesReady,
         );
       });
 
       // 0.62–0.68: hold the exploded plates.
 
       // 0.68–0.86: stagger the snap back, landing on one registered frame.
+      const registerStagger = 0.02;
+      const registerDuration =
+        BEATS.registerEnd - BEATS.registerStart - (plates.length - 1) * registerStagger;
       plates.forEach((plate, index) => {
         timeline.to(
           plate,
@@ -178,24 +226,29 @@ export function initAnatomy(): void {
             yPercent: 0,
             z: 0,
             force3D: true,
-            duration: 0.12,
+            duration: registerDuration,
             ease: 'power3.inOut',
           },
-          0.68 + index * 0.02,
+          BEATS.registerStart + index * registerStagger,
         );
       });
 
       // 0.86–0.92: impression builds and the contrast overlay settles.
+      const impressionDuration = BEATS.impressionEnd - BEATS.registerEnd;
       timeline.fromTo(
         plates,
         { scale: 1.014 },
-        { scale: 1, duration: 0.06, ease: 'power2.out' },
-        0.86,
+        { scale: 1, duration: impressionDuration, ease: 'power2.out' },
+        BEATS.registerEnd,
       );
-      timeline.to(contrast, { opacity: 1, duration: 0.06, ease: 'power1.out' }, 0.86);
+      timeline.to(
+        contrast,
+        { opacity: 1, duration: impressionDuration, ease: 'power1.out' },
+        BEATS.registerEnd,
+      );
 
       // 0.92–1.00: hold the finished print.
-      timeline.to({}, { duration: 0.08 }, 0.92);
+      timeline.to({}, { duration: 1 - BEATS.impressionEnd }, BEATS.impressionEnd);
 
       ScrollTrigger.create({
         trigger: section,

@@ -12,15 +12,9 @@ const ISO_FORMATS: Record<'a3' | 'a2' | 'b1', Omit<Format, 'isCustom'>> = {
   b1: { key: 'b1', label: 'B1', width: 707, height: 1000, scale: 1 },
 };
 
-export const FORMAT_KEYS: readonly FormatKey[] = ['a3', 'a2', 'b1', 'custom'];
-
 export interface CustomSize {
   width: number;
   height: number;
-}
-
-export function isIsoFormat(key: FormatKey): key is 'a3' | 'a2' | 'b1' {
-  return key !== 'custom';
 }
 
 export function formatFor(key: FormatKey, custom: CustomSize = CUSTOM_DEFAULT): Format {

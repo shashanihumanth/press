@@ -41,16 +41,12 @@
   --paper: #f4f1ea;
   --ink: #141413;
   --vermilion: #d94b2b;
+  --vermilion-on-ink: #e8613f;
   --cobalt: #1f4e79;
   --ink-muted: #5e5a52;
   --ink-soft: rgba(20, 20, 19, 0.62);
   --paper-deep: #e8e3d8;
   --rule: rgba(20, 20, 19, 0.14);
-
-  /* Process diagram colours only */
-  --cyan: #00a3c7;
-  --magenta: #d5006d;
-  --yellow: #f2c200;
 
   /* Type */
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
@@ -62,12 +58,9 @@
   --gutter: clamp(1rem, 4vw, 4rem);
   --content-max: 1600px;
   --section-pad: clamp(4.5rem, 9vw, 8.5rem);
-  --header-height: clamp(3.5rem, 6vw, 5rem);
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-paper: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur-fast: 180ms;
   --dur-mid: 320ms;
-  --dur-slow: 600ms;
 }

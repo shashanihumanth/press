@@ -6,7 +6,7 @@ import {
   VERMILION,
   COBALT,
   nextUid,
-} from './svg';
+} from './svg.ts';
 
 /**
  * A stylized side elevation of a cylinder press: feeder stack, four registration
@@ -175,6 +175,3 @@ export function renderPressMachine(): string {
     </g>
   </svg>`;
 }
-
-/** Static SVG size hint exposed for tests and docs. */
-export const PRESS_MACHINE_VIEWBOX = { width: 1200, height: 420 } as const;

@@ -22,15 +22,6 @@ export function nextUid(prefix = 'art'): string {
   return `${prefix}${uidCounter}`;
 }
 
-export function escapeXml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
-}
-
 export interface SvgOptions {
   defs?: string;
   /** Ground colour of the sheet. Each poster paints edge to edge. */

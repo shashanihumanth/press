@@ -221,8 +221,9 @@ html.motion-enabled .anatomy {
 
 .anatomy__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: 0.9rem;
   align-items: center;
   padding-block: clamp(4rem, 7vw, 6rem) clamp(3rem, 5vw, 5rem);
 }
@@ -231,6 +232,35 @@ html.motion-enabled .anatomy {
   display: flex;
   justify-content: center;
   min-width: 0;
+  grid-column: 1 / -1;
+}
+
+.anatomy__copy {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .anatomy__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .anatomy__visual,
+  .anatomy__copy {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1200px) {
+  .anatomy__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .anatomy__visual,
+  .anatomy__copy {
+    grid-column: span 6;
+  }
 }
 
 .anatomy__stage {
@@ -333,10 +363,6 @@ html.motion-enabled .anatomy {
     bottom: -7%;
     width: 30%;
   }
-}
-
-.anatomy__copy {
-  min-width: 0;
 }
 
 .anatomy__copy .section-title {
@@ -468,7 +494,7 @@ html.motion-enabled .anatomy {
 }
 
 .readout__row dd span.is-off-register {
-  color: var(--vermilion);
+  color: var(--vermilion-on-ink);
 }
 
 @media (max-width: 767px) {
@@ -477,8 +503,6 @@ html.motion-enabled .anatomy {
   }
 
   .anatomy__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
     align-content: center;
     padding-block: 3.25rem 2rem;
   }

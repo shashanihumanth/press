@@ -7,9 +7,10 @@ import {
   DISPLAY_FONT,
   YELLOW,
   round,
-} from './svg';
+} from './svg.ts';
 
 export type PlateKey = 'cyan' | 'magenta' | 'yellow' | 'key';
+export const ANATOMY_PLATE_ORDER: readonly PlateKey[] = ['yellow', 'cyan', 'magenta', 'key'];
 
 export interface AnatomyPlates {
   cyan: string;

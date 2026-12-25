@@ -196,3 +196,32 @@ test('paper grain overlay is a 0.035 opacity feTurbulence SVG', async ({ page })
   await expect(grain).toHaveCSS('pointer-events', 'none');
   await expect(grain.locator('feTurbulence')).toHaveCount(1);
 });
+
+test('static page keeps the press, finished print, captions, readout, and note without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 1440, height: 900 },
+    baseURL: 'http://127.0.0.1:4173',
+  });
+  const page = await context.newPage();
+  await page.goto('/');
+
+  await expect(page.locator('[data-press-host] svg')).toHaveCount(1);
+  await expect(page.locator('.anatomy-plate')).toHaveCount(4);
+  await expect(page.locator('.anatomy__contrast')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.anatomy-step')).toHaveCount(3);
+  await expect(page.locator('[data-readout-status]')).toHaveText('PRINTED');
+  await expect(page.locator('[data-readout-pressure]')).toHaveText('420');
+  await expect(page.locator('[data-readout-register]')).toHaveText('0.00');
+  await expect(page.locator('.readout')).toContainText('320 GSM COTTON');
+  await expect(page.locator('.noscript-note')).toBeVisible();
+  await expect(page.locator('.stock-table tbody tr')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: 'Request stock samples' })).toHaveAttribute(
+    'href',
+    /^mailto:studio@press\.example/,
+  );
+
+  await context.close();
+});

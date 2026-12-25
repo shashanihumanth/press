@@ -3,11 +3,17 @@ import { FINE_POINTER, gsap, MOTION_ENABLED } from './motion';
 
 const INK_KEYS = ['ink', 'vermilion', 'cobalt'] as const;
 
-interface ParallaxLayer {
-  element: HTMLElement;
-  strengthX: number;
-  strengthY: number;
-}
+const PARALLAX_STRENGTH: Record<string, { x: number; y: number }> = {
+  wordmark: { x: 16, y: 8 },
+  copy: { x: 7, y: 4 },
+  marks: { x: 20, y: 10 },
+};
+
+const PASSES = [
+  { rotation: 120, rollerStart: 0.6, inkStart: 0.9, stripeStart: 1.2, targetStart: 1.2, targetEnd: 1.38, gaugeStart: 0.95, gaugeReset: 1.55 },
+  { rotation: 240, rollerStart: 2.2, inkStart: 2.6, stripeStart: 2.9, targetStart: 2.9, targetEnd: 3.08, gaugeStart: 2.65, gaugeReset: 3.25 },
+  { rotation: 360, rollerStart: 3.8, inkStart: 4.2, stripeStart: 4.5, targetStart: 4.5, targetEnd: 4.68, gaugeStart: 4.25, gaugeReset: 4.85 },
+] as const;
 
 export function initHero(): void {
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -70,41 +76,39 @@ function createHeroTimeline(host: HTMLElement): gsap.core.Timeline {
   // A sheet enters from the feeder stack and settles on the platen.
   timeline.to(sheet, { x: 0, y: 0, duration: 1.4, ease: 'power2.inOut' }, 0.6);
 
-  // Pass one: ink.
-  timeline.to(rollers, { rotation: 120, duration: 1.6, ease: 'power1.inOut' }, 0.6);
-  timeline.to(inkClips[0], { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 0.9);
-  timeline.to(stripeClips[0], { scaleX: 1, duration: 0.7, ease: 'power2.out' }, 1.2);
-  timeline.to(targets, { scale: 1.16, duration: 0.18, ease: 'power1.out' }, 1.2);
-  timeline.to(targets, { scale: 1, duration: 0.28, ease: 'power1.inOut' }, 1.38);
-  if (gauge) {
-    timeline
-      .to(gauge, { rotation: 30, duration: 0.5, ease: 'power2.out' }, 0.95)
-      .to(gauge, { rotation: 0, duration: 0.7, ease: 'power2.inOut' }, 1.55);
-  }
-
-  // Pass two: vermilion.
-  timeline.to(rollers, { rotation: 240, duration: 1.6, ease: 'power1.inOut' }, 2.2);
-  timeline.to(inkClips[1], { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 2.6);
-  timeline.to(stripeClips[1], { scaleX: 1, duration: 0.7, ease: 'power2.out' }, 2.9);
-  timeline.to(targets, { scale: 1.16, duration: 0.18, ease: 'power1.out' }, 2.9);
-  timeline.to(targets, { scale: 1, duration: 0.28, ease: 'power1.inOut' }, 3.08);
-  if (gauge) {
-    timeline
-      .to(gauge, { rotation: 30, duration: 0.5, ease: 'power2.out' }, 2.65)
-      .to(gauge, { rotation: 0, duration: 0.7, ease: 'power2.inOut' }, 3.25);
-  }
-
-  // Pass three: cobalt.
-  timeline.to(rollers, { rotation: 360, duration: 1.6, ease: 'power1.inOut' }, 3.8);
-  timeline.to(inkClips[2], { scaleX: 1, duration: 0.8, ease: 'power2.out' }, 4.2);
-  timeline.to(stripeClips[2], { scaleX: 1, duration: 0.7, ease: 'power2.out' }, 4.5);
-  timeline.to(targets, { scale: 1.16, duration: 0.18, ease: 'power1.out' }, 4.5);
-  timeline.to(targets, { scale: 1, duration: 0.28, ease: 'power1.inOut' }, 4.68);
-  if (gauge) {
-    timeline
-      .to(gauge, { rotation: 30, duration: 0.5, ease: 'power2.out' }, 4.25)
-      .to(gauge, { rotation: 0, duration: 0.7, ease: 'power2.inOut' }, 4.85);
-  }
+  // Three ink passes: ink, vermilion, then cobalt.
+  PASSES.forEach((pass, index) => {
+    timeline.to(
+      rollers,
+      { rotation: pass.rotation, duration: 1.6, ease: 'power1.inOut' },
+      pass.rollerStart,
+    );
+    timeline.to(
+      inkClips[index],
+      { scaleX: 1, duration: 0.8, ease: 'power2.out' },
+      pass.inkStart,
+    );
+    timeline.to(
+      stripeClips[index],
+      { scaleX: 1, duration: 0.7, ease: 'power2.out' },
+      pass.stripeStart,
+    );
+    timeline.to(
+      targets,
+      { scale: 1.16, duration: 0.18, ease: 'power1.out' },
+      pass.targetStart,
+    );
+    timeline.to(
+      targets,
+      { scale: 1, duration: 0.28, ease: 'power1.inOut' },
+      pass.targetEnd,
+    );
+    if (gauge) {
+      timeline
+        .to(gauge, { rotation: 30, duration: 0.5, ease: 'power2.out' }, pass.gaugeStart)
+        .to(gauge, { rotation: 0, duration: 0.7, ease: 'power2.inOut' }, pass.gaugeReset);
+    }
+  });
 
   // The finished sheet exits to the delivery tray, then the cycle resets.
   timeline.to(sheet, { x: 340, y: -6, duration: 1.5, ease: 'power2.inOut' }, 6.2);
@@ -114,13 +118,12 @@ function createHeroTimeline(host: HTMLElement): gsap.core.Timeline {
 }
 
 function initParallax(hero: HTMLElement): void {
-  const layers: ParallaxLayer[] = [
-    { element: hero.querySelector<HTMLElement>('[data-parallax="wordmark"]'), strengthX: 16, strengthY: 8 },
-    { element: hero.querySelector<HTMLElement>('[data-parallax="copy"]'), strengthX: 7, strengthY: 4 },
-    { element: hero.querySelector<HTMLElement>('[data-parallax="marks"]'), strengthX: 20, strengthY: 10 },
-  ].flatMap((row) =>
-    row.element ? [{ element: row.element, strengthX: row.strengthX, strengthY: row.strengthY }] : [],
-  );
+  const layers = [...hero.querySelectorAll<HTMLElement>('[data-parallax]')].flatMap((element) => {
+    const strength = PARALLAX_STRENGTH[element.dataset.parallax ?? ''];
+    return strength
+      ? [{ element, strengthX: strength.x, strengthY: strength.y }]
+      : [];
+  });
   if (layers.length === 0) return;
 
   const movers = layers.map((layer) => ({

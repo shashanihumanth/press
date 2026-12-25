@@ -7,7 +7,16 @@ export interface ArtHandle {
   destroy(): void;
 }
 
-export type ArtGenerator = (host: HTMLElement, artboard: Artboard) => ArtHandle;
+export interface ArtOptions {
+  /** Shared preference detected once by src/modules/motion.ts. */
+  reducedMotion: boolean;
+}
+
+export type ArtGenerator = (
+  host: HTMLElement,
+  artboard: Artboard,
+  options: ArtOptions,
+) => ArtHandle;
 
 export type FormatKey = 'a3' | 'a2' | 'b1' | 'custom';
 

@@ -4,7 +4,7 @@
 
 Press is a single-page editorial site for a bespoke commercial paper press and fine-art print house, built with Vite and vanilla TypeScript.
 
-The page opens with a code-generated SVG column press, choreographs the anatomy of a print on scroll, presents six procedural posters with category filters and A3/A2/B1/Custom formats, and closes with a stock matrix and inquiry links. The build is static: no framework runtime, no external images, and no runtime requests to third-party services.
+The page opens with a code-generated SVG cylinder press, choreographs the anatomy of a print on scroll, presents six procedural posters with category filters and A3/A2/B1/Custom formats, and closes with a stock matrix and inquiry links. The build is static: no framework runtime, no external images, and no runtime requests to third-party services.
 
 ## What it includes
 

@@ -1,4 +1,4 @@
-import type { FilterCategory, Poster, PosterId } from '../art/types';
+import type { FilterCategory, Poster } from '../art/types';
 
 export const FILTER_CATEGORIES: readonly FilterCategory[] = [
   'All',
@@ -77,14 +77,3 @@ export const POSTERS: readonly Poster[] = [
     turnaround: '4 working days',
   },
 ];
-
-export function posterById(id: PosterId): Poster {
-  const poster = POSTERS.find((entry) => entry.id === id);
-  if (!poster) throw new Error(`Unknown poster: ${id}`);
-  return poster;
-}
-
-export function countForCategory(category: FilterCategory): number {
-  if (category === 'All') return POSTERS.length;
-  return POSTERS.filter((poster) => poster.category === category).length;
-}

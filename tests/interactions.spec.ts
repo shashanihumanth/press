@@ -455,6 +455,10 @@ test('hero press animates in view, pauses offscreen, and answers a fine pointer'
   await page.waitForTimeout(400);
   const wordmark = page.locator('[data-parallax="wordmark"]');
   const before = await wordmark.evaluate((element) => getComputedStyle(element).transform);
+  const supportingCopy = page.locator('[data-parallax="copy"]').nth(1);
+  const copyBefore = await supportingCopy.evaluate(
+    (element) => getComputedStyle(element).transform,
+  );
   const heroBox = await page.locator('.hero').boundingBox();
   expect(heroBox).not.toBeNull();
   await page.mouse.move(heroBox!.x + heroBox!.width * 0.85, heroBox!.y + heroBox!.height * 0.4);
@@ -463,6 +467,11 @@ test('hero press animates in view, pauses offscreen, and answers a fine pointer'
       timeout: 3000,
     })
     .not.toBe(before);
+  await expect
+    .poll(() => supportingCopy.evaluate((element) => getComputedStyle(element).transform), {
+      timeout: 3000,
+    })
+    .not.toBe(copyBefore);
 });
 
 test('dialog works as a bottom sheet on mobile and returns focus', async ({ page }) => {
@@ -624,5 +633,56 @@ test('stock rows highlight on hover without hiding any data', async ({ page }) =
     'Fine-art editions and exhibition posters',
   ]) {
     await expect(row).toContainText(text);
+  }
+});
+
+test('procedural poster text stays inside the sheet at landscape, tall, and extreme custom ratios', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await gotoHome(page);
+  await page.getByRole('button', { name: 'Custom', exact: true }).click();
+
+  for (const [width, height] of [
+    [900, 300],
+    [400, 900],
+    [700, 100],
+    [100, 1200],
+  ] as const) {
+    await page.locator('#custom-width').fill(String(width));
+    await page.locator('#custom-height').fill(String(height));
+    await expect(page.locator('[data-format-readout]')).toHaveText(
+      `FORMAT CUSTOM · ${width} × ${height} MM`,
+    );
+
+    const result = await page.evaluate(() => {
+      const offenders: string[] = [];
+      let maxOverflow = 0;
+      for (const card of document.querySelectorAll<HTMLElement>('.poster-card')) {
+        const svg = card.querySelector<SVGSVGElement>('.poster-art svg');
+        if (!svg) continue;
+        const sheetRect = svg.getBoundingClientRect();
+        for (const text of svg.querySelectorAll<SVGTextElement>('text')) {
+          const rect = text.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) continue;
+          const overflow = Math.max(
+            sheetRect.left - rect.left,
+            rect.right - sheetRect.right,
+            sheetRect.top - rect.top,
+            rect.bottom - sheetRect.bottom,
+          );
+          maxOverflow = Math.max(maxOverflow, overflow);
+          if (overflow > 1) {
+            offenders.push(
+              `${card.dataset.posterId} "${(text.textContent ?? '').slice(0, 28)}" by ${overflow.toFixed(1)}px`,
+            );
+          }
+        }
+      }
+      return { offenders, maxOverflow };
+    });
+
+    expect(result.offenders, `${width}×${height}`).toEqual([]);
+    expect(result.maxOverflow).toBeLessThan(1);
   }
 });

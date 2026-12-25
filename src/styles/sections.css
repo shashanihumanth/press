@@ -141,19 +141,19 @@
 
 .poster-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 2.4vw, 2rem);
 }
 
 @media (min-width: 768px) {
   .poster-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1200px) {
   .poster-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 }
 
@@ -161,6 +161,7 @@
 .poster-card {
   display: flex;
   flex-direction: column;
+  grid-column: span 4;
   gap: 1rem;
   width: 100%;
   min-width: 0;
@@ -172,6 +173,18 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .poster-card {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1200px) {
+  .poster-card {
+    grid-column: span 4;
+  }
 }
 
 .poster-card:focus-visible {
@@ -493,8 +506,7 @@
   transition: background-color var(--dur-mid) ease;
 }
 
-.stock-row:hover,
-.stock-row:focus-within {
+.stock-row:hover {
   background: var(--paper-deep);
 }
 
@@ -515,8 +527,7 @@
   transition: transform var(--dur-mid) var(--ease-out);
 }
 
-.stock-row:hover > :first-child::before,
-.stock-row:focus-within > :first-child::before {
+.stock-row:hover > :first-child::before {
   transform: scaleY(1);
 }
 
@@ -594,7 +605,6 @@
 
   .stock-table,
   .stock-table tbody,
-  .stock-table tr,
   .stock-table th,
   .stock-table td {
     display: block;
@@ -631,8 +641,7 @@
     transition: transform var(--dur-mid) var(--ease-out);
   }
 
-  .stock-row:hover::before,
-  .stock-row:focus-within::before {
+  .stock-row:hover::before {
     transform: scaleY(1);
   }
 
@@ -697,14 +706,29 @@
 
 .footer__grid {
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
+}
+
+.footer__statement,
+.footer__contact {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 900px) {
   .footer__grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: clamp(2rem, 6vw, 6rem);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 2rem;
     align-items: end;
+  }
+
+  .footer__statement {
+    grid-column: span 7;
+  }
+
+  .footer__contact {
+    grid-column: span 5;
   }
 }
 

@@ -8,7 +8,7 @@
       name="description"
       content="Press is a bespoke commercial paper press and fine-art print house. Letterpress editions, spot inks, cotton stocks, and exacting registration."
     />
-    <title>Press · Bespoke press and fine-art editions</title>
+    <title>__PRESS_SITE_NAME__ · Bespoke press and fine-art editions</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23F4F1EA'%3EP%3C/text%3E%3C/svg%3E"
@@ -20,13 +20,8 @@
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="site-header__brand" href="#top" aria-label="Press, back to top">Press</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a class="site-nav__link site-nav__link--process" href="#process">Process</a>
-          <a class="site-nav__link" href="#posters">Posters</a>
-          <a class="site-nav__link site-nav__link--stocks" href="#stocks">Stocks</a>
-          <a class="site-nav__link" href="#inquire">Inquire</a>
-        </nav>
+        <a class="site-header__brand" href="#top" aria-label="__PRESS_SITE_NAME__, back to top">__PRESS_SITE_NAME__</a>
+        <!--press-nav-primary-->
       </div>
     </header>
 
@@ -51,7 +46,7 @@
           </div>
 
           <figure class="hero__figure">
-            <div class="hero__press" data-press-host aria-hidden="true"></div>
+            <div class="hero__press" data-press-host aria-hidden="true"><!--press-hero-art--></div>
             <figcaption class="sr-only">
               Side elevation of a cylinder press: a feeder stack on the left, four registration
               rollers above a platen and impression cylinder, three ink bands on the right, and a
@@ -92,7 +87,7 @@
                   </div>
                   <div class="anatomy__print">
                     <div class="anatomy__sheet" data-anatomy-sheet></div>
-                    <div class="anatomy__plates" data-anatomy-plates></div>
+                    <div class="anatomy__plates" data-anatomy-plates><!--press-anatomy-plates--></div>
                     <div class="anatomy__contrast" data-anatomy-contrast></div>
                   </div>
                 </div>
@@ -210,7 +205,7 @@
                 <button type="button" class="chip" data-format-key="b1" aria-pressed="false">B1</button>
                 <button type="button" class="chip" data-format-key="custom" aria-pressed="false">Custom</button>
               </div>
-              <p class="format-readout mono-label" data-format-readout>FORMAT A3 · 297 × 420 MM</p>
+              <p class="format-readout mono-label" data-format-readout>__PRESS_FORMAT_READOUT__</p>
 
               <div class="format-custom" data-custom-format hidden>
                 <div class="format-custom__field">
@@ -220,10 +215,10 @@
                     data-custom-width
                     type="number"
                     inputmode="numeric"
-                    min="100"
-                    max="1200"
+                    min="__PRESS_CUSTOM_MIN__"
+                    max="__PRESS_CUSTOM_MAX__"
                     step="1"
-                    value="500"
+                    value="__PRESS_CUSTOM_WIDTH__"
                     aria-describedby="custom-hint"
                     aria-invalid="false"
                   />
@@ -236,10 +231,10 @@
                     data-custom-height
                     type="number"
                     inputmode="numeric"
-                    min="100"
-                    max="1200"
+                    min="__PRESS_CUSTOM_MIN__"
+                    max="__PRESS_CUSTOM_MAX__"
                     step="1"
-                    value="700"
+                    value="__PRESS_CUSTOM_HEIGHT__"
                     aria-describedby="custom-hint"
                     aria-invalid="false"
                   />
@@ -262,7 +257,7 @@
             <p class="noscript-note">
               The interactive poster archive needs JavaScript to draw its procedural artwork and
               open inspection specs. Format, stock, and print inquiries still reach us at
-              studio@press.example.
+              __PRESS_EMAIL__.
             </p>
           </noscript>
         </div>
@@ -347,7 +342,7 @@
           </div>
 
           <div class="stocks__action">
-            <a class="btn btn--primary" href="mailto:studio@press.example" data-inquiry="stock-samples">
+            <a class="btn btn--primary" href="mailto:__PRESS_EMAIL__" data-inquiry="stock-samples">
               Request stock samples
             </a>
           </div>
@@ -377,27 +372,22 @@
           <div class="footer__contact">
             <a
               class="btn btn--primary btn--large"
-              href="mailto:studio@press.example"
+              href="mailto:__PRESS_EMAIL__"
               data-inquiry="general"
             >
               Start an inquiry <span aria-hidden="true">→</span>
             </a>
-            <a class="footer__email" href="mailto:studio@press.example" data-inquiry="email">
-              studio@press.example
+            <a class="footer__email" href="mailto:__PRESS_EMAIL__" data-inquiry="email">
+              __PRESS_EMAIL__
             </a>
-            <nav class="footer__nav" aria-label="Footer">
-              <a href="#process">Process</a>
-              <a href="#posters">Posters</a>
-              <a href="#stocks">Stocks</a>
-              <a href="#inquire">Inquire</a>
-            </nav>
+            <!--press-nav-footer-->
           </div>
         </div>
 
         <div class="footer__meta">
           <p>Studio visits by appointment. Prices on application.</p>
           <p>Set in Instrument Serif, Inter, and JetBrains Mono. Printed in the browser.</p>
-          <p>© 2026 Press. All rights reserved.</p>
+          <p>© 2026 __PRESS_SITE_NAME__. All rights reserved.</p>
         </div>
 
         <div class="footer__marks" aria-hidden="true">
@@ -464,7 +454,7 @@
           </dl>
           <a
             class="btn btn--primary poster-dialog__cta"
-            href="mailto:studio@press.example"
+            href="mailto:__PRESS_EMAIL__"
             data-dialog-inquiry
           >
             Inquire about this print

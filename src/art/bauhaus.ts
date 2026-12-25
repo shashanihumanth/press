@@ -68,10 +68,12 @@ export function renderCounterform(board: Artboard): string {
     plateH = h;
     innerLeft = plateW + pad;
     innerW = Math.max(1, w - plateW - pad * 2);
-    fontSize = innerW / 5;
+    const avail = footerRule - headerRule;
+    const widthFit = innerW / 5;
+    const heightFit = Math.max(1, (avail - small * 3) / (0.8 + 0.72));
+    fontSize = Math.min(widthFit, heightFit);
     const lineH = fontSize * 0.8;
     const capH = fontSize * 0.72;
-    const avail = footerRule - headerRule;
     const titleTop = headerRule + Math.max(small * 1.5, (avail - (lineH + capH)) / 2);
     titleY1 = titleTop + capH;
     titleY2 = titleY1 + lineH;

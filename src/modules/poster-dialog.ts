@@ -2,6 +2,7 @@ import { mountPosterArt } from '../art/index';
 import type { ArtHandle, Format, Poster } from '../art/types';
 import { artboardFor, formatDimensions, formatRatio } from '../lib/formats';
 import { posterInquiry } from '../lib/inquiry';
+import { prefersReducedMotion } from './motion';
 
 export interface PosterDialog {
   open(poster: Poster, trigger: HTMLElement): void;
@@ -90,7 +91,9 @@ export function initPosterDialog(getFormat: () => Format): PosterDialog {
     document.documentElement.classList.add('dialog-open');
     if (!dialog.open) dialog.showModal();
     closeButton.focus();
-    artHandle = mountPosterArt(poster.id, artHost, artboardFor(format));
+    artHandle = mountPosterArt(poster.id, artHost, artboardFor(format), {
+      reducedMotion: prefersReducedMotion,
+    });
   };
 
   closeButton.addEventListener('click', () => {

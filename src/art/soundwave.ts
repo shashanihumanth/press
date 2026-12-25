@@ -1,4 +1,4 @@
-import type { ArtHandle, Artboard } from './types';
+import type { ArtHandle, ArtOptions, Artboard } from './types';
 import {
   BODY_FONT,
   COBALT,
@@ -25,7 +25,6 @@ const TAU = Math.PI * 2;
 const REFERENCE_SHORT_SIDE = 297;
 const MAX_DPR = 2;
 const MIN_DEVICE_STROKE = 1;
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const RING_COUNT = 14;
 const WAVEFORM_BARS = 72;
 const TITLE_CAP_RATIO = 0.72;
@@ -1102,7 +1101,11 @@ function renderSignal(
  * Mounts the Night Signal poster into `host` and returns a handle that tears
  * down every observer, listener, frame and the canvas itself.
  */
-export function mountNightSignal(host: HTMLElement, artboard: Artboard): ArtHandle {
+export function mountNightSignal(
+  host: HTMLElement,
+  artboard: Artboard,
+  options: ArtOptions,
+): ArtHandle {
   const boardWidth =
     Number.isFinite(artboard.width) && artboard.width > 0
       ? artboard.width
@@ -1136,7 +1139,7 @@ export function mountNightSignal(host: HTMLElement, artboard: Artboard): ArtHand
   let viewTransform: ViewTransform | null = null;
   let layout: SheetLayout | null = null;
 
-  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches;
+  const reducedMotion = options.reducedMotion;
 
   if (!context || !baseContext) {
     return {
