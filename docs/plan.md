@@ -1,6 +1,6 @@
 # Press: Project Plan
 
-**Status:** Planning complete, ready for review before implementation.
+**Status:** Implemented; this plan remains the source of truth.
 **Date:** 2026-12-25
 
 ## 1. Summary
@@ -389,6 +389,7 @@ Press/
     art/
       types.ts
       rng.ts
+      svg.ts
       press-machine.ts
       anatomy-plates.ts
       bauhaus.ts
