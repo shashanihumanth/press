@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <meta
+      name="description"
+      content="Press is a bespoke commercial paper press and fine-art print house. Letterpress editions, spot inks, cotton stocks, and exacting registration."
+    />
+    <title>__PRESS_SITE_NAME__ · Bespoke press and fine-art editions</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23F4F1EA'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-header__brand" href="#top" aria-label="__PRESS_SITE_NAME__, back to top">__PRESS_SITE_NAME__</a>
+        <!--press-nav-primary-->
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <p class="hero__eyebrow mono-label" data-parallax="copy">Bespoke press · Fine-art editions</p>
+            <h1 class="hero__wordmark" id="hero-title" data-parallax="wordmark">Press</h1>
+            <div class="hero__lede" data-parallax="copy">
+              <p class="hero__positioning">
+                Bespoke letterpress and fine-art editions, pulled one sheet at a time. Spot inks,
+                cotton stocks, exacting registration.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#process">Follow a sheet <span aria-hidden="true">↓</span></a>
+                <p class="hero__meta mono-label">
+                  CYLINDER PRESS / FOUR-PLATE REGISTER / EDITIONED BY HAND
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero__figure">
+            <div class="hero__press" data-press-host aria-hidden="true"><!--press-hero-art--></div>
+            <figcaption class="sr-only">
+              Side elevation of a cylinder press: a feeder stack on the left, four registration
+              rollers above a platen and impression cylinder, three ink bands on the right, and a
+              delivery tray waiting for the finished sheet.
+            </figcaption>
+          </figure>
+
+          <div class="hero__marks" aria-hidden="true" data-parallax="marks">
+            <span class="crop crop--tl"></span>
+            <span class="crop crop--tr"></span>
+            <span class="crop crop--bl"></span>
+            <span class="crop crop--br"></span>
+            <svg class="registration-mark"><use href="#registration-target"></use></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="anatomy section" id="process" data-anatomy aria-labelledby="anatomy-title">
+        <div class="anatomy__pin" data-anatomy-pin>
+          <div class="section-marks" aria-hidden="true">
+            <span class="section-index">01</span>
+            <span class="crop crop--tl"></span>
+            <span class="crop crop--tr"></span>
+            <span class="crop crop--bl"></span>
+            <span class="crop crop--br"></span>
+            <svg class="registration-mark registration-mark--section"><use href="#registration-target"></use></svg>
+          </div>
+
+          <div class="container anatomy__grid">
+            <div class="anatomy__visual">
+              <div class="anatomy__stage" aria-hidden="true">
+                <div class="anatomy__tilt" data-anatomy-tilt>
+                  <div class="anatomy__stack">
+                    <span class="anatomy__stack-sheet"></span>
+                    <span class="anatomy__stack-sheet"></span>
+                    <span class="anatomy__stack-sheet"></span>
+                    <span class="anatomy__stack-sheet"></span>
+                  </div>
+                  <div class="anatomy__print">
+                    <div class="anatomy__sheet" data-anatomy-sheet></div>
+                    <div class="anatomy__plates" data-anatomy-plates><!--press-anatomy-plates--></div>
+                    <div class="anatomy__contrast" data-anatomy-contrast></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="anatomy__copy">
+              <p class="eyebrow mono-label">01 / Process</p>
+              <h2 id="anatomy-title" class="section-title">Anatomy of a print</h2>
+              <p class="section-intro">
+                A sheet moves from raw stock to locked registration. Scroll to work the press.
+              </p>
+
+              <ol class="anatomy__steps">
+                <li class="anatomy-step" data-anatomy-step="feed">
+                  <span class="anatomy-step__num mono-label">01</span>
+                  <div>
+                    <h3 class="anatomy-step__title">Raw stock feed</h3>
+                    <p>
+                      Blank 320gsm cotton leaves the stack and settles on the platen. Pressure
+                      builds to 120 PSI.
+                    </p>
+                  </div>
+                </li>
+                <li class="anatomy-step" data-anatomy-step="separate">
+                  <span class="anatomy-step__num mono-label">02</span>
+                  <div>
+                    <h3 class="anatomy-step__title">Plates separate</h3>
+                    <p>
+                      Cyan, magenta, yellow, and key fan apart across X, Y, and Z. Register opens
+                      to 18 mm.
+                    </p>
+                  </div>
+                </li>
+                <li class="anatomy-step is-active" data-anatomy-step="register">
+                  <span class="anatomy-step__num mono-label">03</span>
+                  <div>
+                    <h3 class="anatomy-step__title">Registration and impression</h3>
+                    <p>
+                      The four plates snap back into one frame. Pressure locks at 420 PSI and the
+                      print sharpens.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="readout" role="group" aria-label="Press readout">
+                <div class="readout__top">
+                  <span class="mono-label">STATUS</span>
+                  <span class="readout__status" data-readout-status>PRINTED</span>
+                </div>
+                <dl class="readout__rows">
+                  <div class="readout__row">
+                    <dt>PRESSURE</dt>
+                    <dd><span data-readout-pressure>420</span> PSI</dd>
+                  </div>
+                  <div class="readout__row">
+                    <dt>REGISTER</dt>
+                    <dd><span data-readout-register>0.00</span> mm</dd>
+                  </div>
+                  <div class="readout__row">
+                    <dt>STOCK</dt>
+                    <dd>320 GSM COTTON</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="showcase section"
+        id="posters"
+        data-showcase
+        aria-labelledby="showcase-title"
+      >
+        <div class="section-marks" aria-hidden="true">
+          <span class="section-index">02</span>
+          <span class="crop crop--tl"></span>
+          <span class="crop crop--tr"></span>
+          <span class="crop crop--bl"></span>
+          <span class="crop crop--br"></span>
+          <svg class="registration-mark registration-mark--section"><use href="#registration-target"></use></svg>
+        </div>
+
+        <div class="container">
+          <header class="section-header">
+            <p class="eyebrow mono-label">02 / Posters</p>
+            <h2 id="showcase-title" class="section-title">Any poster. Every impression.</h2>
+            <p class="section-intro">
+              Six studies from the Press archive. Filter by discipline, then change the format to
+              see the sheet respond.
+            </p>
+          </header>
+
+          <div class="showcase__controls">
+            <div class="control-group">
+              <p class="control-group__label mono-label" id="filter-label">Discipline</p>
+              <div class="control-group__buttons" role="group" aria-labelledby="filter-label">
+                <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-filter="exhibition" aria-pressed="false">Exhibition</button>
+                <button type="button" class="chip" data-filter="typographic" aria-pressed="false">Typographic</button>
+                <button type="button" class="chip" data-filter="botanical" aria-pressed="false">Botanical</button>
+                <button type="button" class="chip" data-filter="architectural" aria-pressed="false">Architectural</button>
+                <button type="button" class="chip" data-filter="concert" aria-pressed="false">Concert</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <p class="control-group__label mono-label" id="format-label">Format</p>
+              <div class="control-group__buttons" role="group" aria-labelledby="format-label">
+                <button type="button" class="chip" data-format-key="a3" aria-pressed="true">A3</button>
+                <button type="button" class="chip" data-format-key="a2" aria-pressed="false">A2</button>
+                <button type="button" class="chip" data-format-key="b1" aria-pressed="false">B1</button>
+                <button type="button" class="chip" data-format-key="custom" aria-pressed="false">Custom</button>
+              </div>
+              <p class="format-readout mono-label" data-format-readout>__PRESS_FORMAT_READOUT__</p>
+
+              <div class="format-custom" data-custom-format hidden>
+                <div class="format-custom__field">
+                  <label for="custom-width">Width (mm)</label>
+                  <input
+                    id="custom-width"
+                    data-custom-width
+                    type="number"
+                    inputmode="numeric"
+                    min="__PRESS_CUSTOM_MIN__"
+                    max="__PRESS_CUSTOM_MAX__"
+                    step="1"
+                    value="__PRESS_CUSTOM_WIDTH__"
+                    aria-describedby="custom-hint"
+                    aria-invalid="false"
+                  />
+                </div>
+                <span class="format-custom__times" aria-hidden="true">×</span>
+                <div class="format-custom__field">
+                  <label for="custom-height">Height (mm)</label>
+                  <input
+                    id="custom-height"
+                    data-custom-height
+                    type="number"
+                    inputmode="numeric"
+                    min="__PRESS_CUSTOM_MIN__"
+                    max="__PRESS_CUSTOM_MAX__"
+                    step="1"
+                    value="__PRESS_CUSTOM_HEIGHT__"
+                    aria-describedby="custom-hint"
+                    aria-invalid="false"
+                  />
+                </div>
+                <p class="format-custom__hint" id="custom-hint" data-custom-hint aria-live="polite">
+                  Enter 100–1200 mm per side. Custom is a preview format, not a price or
+                  availability promise.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="showcase__count mono-label" data-result-count role="status" aria-live="polite">
+            Showing 6 of 6 studies
+          </p>
+
+          <div class="poster-grid" data-poster-grid></div>
+
+          <noscript>
+            <p class="noscript-note">
+              The interactive poster archive needs JavaScript to draw its procedural artwork and
+              open inspection specs. Format, stock, and print inquiries still reach us at
+              __PRESS_EMAIL__.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="stocks section" id="stocks" aria-labelledby="stocks-title">
+        <div class="section-marks" aria-hidden="true">
+          <span class="section-index">03</span>
+          <span class="crop crop--tl"></span>
+          <span class="crop crop--tr"></span>
+          <span class="crop crop--bl"></span>
+          <span class="crop crop--br"></span>
+          <svg class="registration-mark registration-mark--section"><use href="#registration-target"></use></svg>
+        </div>
+
+        <div class="container">
+          <header class="section-header">
+            <p class="eyebrow mono-label">03 / Stocks</p>
+            <h2 id="stocks-title" class="section-title">Paper with a pulse.</h2>
+            <p class="section-intro">
+              Four house stocks, chosen for how they hold ink and how they feel in the hand.
+            </p>
+          </header>
+
+          <div class="stock-table-wrap">
+            <table class="stock-table">
+              <caption class="sr-only">
+                Press house stocks with weight, character, finish, and best use
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Weight</th>
+                  <th scope="col">Character</th>
+                  <th scope="col">Finish</th>
+                  <th scope="col">Best for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="stock-row" data-stock="cotton-rag">
+                  <th scope="row">
+                    <span class="stock-swatch stock-swatch--cotton" aria-hidden="true"></span>
+                    <span class="stock-name">Cotton Rag</span>
+                  </th>
+                  <td data-label="Weight">320gsm</td>
+                  <td data-label="Character">Soft tooth, warm white, 100% cotton</td>
+                  <td data-label="Finish">Matte, deckle-friendly</td>
+                  <td data-label="Best for">Fine-art editions and exhibition posters</td>
+                </tr>
+                <tr class="stock-row" data-stock="uncoated-natural">
+                  <th scope="row">
+                    <span class="stock-swatch stock-swatch--natural" aria-hidden="true"></span>
+                    <span class="stock-name">Uncoated Natural</span>
+                  </th>
+                  <td data-label="Weight">250gsm</td>
+                  <td data-label="Character">Warm ivory, fine tooth, uncoated</td>
+                  <td data-label="Finish">Dry and tactile</td>
+                  <td data-label="Best for">Typographic posters and overprint</td>
+                </tr>
+                <tr class="stock-row" data-stock="recycled-kraft">
+                  <th scope="row">
+                    <span class="stock-swatch stock-swatch--kraft" aria-hidden="true"></span>
+                    <span class="stock-name">Recycled Kraft</span>
+                  </th>
+                  <td data-label="Weight">300gsm</td>
+                  <td data-label="Character">Fibrous, speckled, warm brown</td>
+                  <td data-label="Finish">Rough and absorbent</td>
+                  <td data-label="Best for">Book arts and poster editions with grit</td>
+                </tr>
+                <tr class="stock-row" data-stock="newsprint">
+                  <th scope="row">
+                    <span class="stock-swatch stock-swatch--newsprint" aria-hidden="true"></span>
+                    <span class="stock-name">Newsprint</span>
+                  </th>
+                  <td data-label="Weight">90gsm</td>
+                  <td data-label="Character">Cool grey, light, absorbent</td>
+                  <td data-label="Finish">Smooth and economical</td>
+                  <td data-label="Best for">Broadsides and editioned ephemera</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="stocks__action">
+            <a class="btn btn--primary" href="mailto:__PRESS_EMAIL__" data-inquiry="stock-samples">
+              Request stock samples
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="inquire" aria-labelledby="footer-title">
+      <div class="section-marks" aria-hidden="true">
+        <span class="crop crop--tl"></span>
+        <span class="crop crop--tr"></span>
+        <span class="crop crop--bl"></span>
+        <span class="crop crop--br"></span>
+        <svg class="registration-mark registration-mark--section"><use href="#registration-target"></use></svg>
+      </div>
+
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__statement">
+            <p class="eyebrow mono-label">Inquire</p>
+            <h2 id="footer-title" class="footer__title">Have something worth printing?</h2>
+            <p class="footer__copy">
+              Tell us the format, the stock, and the date. We'll handle the registration.
+            </p>
+          </div>
+
+          <div class="footer__contact">
+            <a
+              class="btn btn--primary btn--large"
+              href="mailto:__PRESS_EMAIL__"
+              data-inquiry="general"
+            >
+              Start an inquiry <span aria-hidden="true">→</span>
+            </a>
+            <a class="footer__email" href="mailto:__PRESS_EMAIL__" data-inquiry="email">
+              __PRESS_EMAIL__
+            </a>
+            <!--press-nav-footer-->
+          </div>
+        </div>
+
+        <div class="footer__meta">
+          <p>Studio visits by appointment. Prices on application.</p>
+          <p>Set in Instrument Serif, Inter, and JetBrains Mono. Printed in the browser.</p>
+          <p>© 2026 __PRESS_SITE_NAME__. All rights reserved.</p>
+        </div>
+
+        <div class="footer__marks" aria-hidden="true">
+          <svg class="registration-mark"><use href="#registration-target"></use></svg>
+          <svg class="registration-mark"><use href="#registration-target"></use></svg>
+          <svg class="registration-mark"><use href="#registration-target"></use></svg>
+        </div>
+      </div>
+    </footer>
+
+    <dialog
+      class="poster-dialog"
+      data-poster-dialog
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-description"
+    >
+      <div class="poster-dialog__panel">
+        <button
+          type="button"
+          class="poster-dialog__close"
+          data-dialog-close
+          aria-label="Close poster inspection"
+        >
+          Close <span aria-hidden="true">×</span>
+        </button>
+
+        <div class="poster-dialog__art">
+          <div class="dialog-mount sheet-frame">
+            <div class="dialog-sheet sheet" data-dialog-sheet>
+              <div class="dialog-art" data-dialog-art aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-dialog__info">
+          <p class="poster-dialog__category mono-label" data-dialog-category>Exhibition</p>
+          <h2 class="poster-dialog__title" id="dialog-title" data-dialog-title>Counterform</h2>
+          <p
+            class="poster-dialog__description"
+            id="dialog-description"
+            data-dialog-description
+          ></p>
+          <dl class="spec-list">
+            <div class="spec-list__row">
+              <dt>Format and dimensions</dt>
+              <dd data-dialog-spec="format">A3 · 297 × 420 mm</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt>Paper and GSM</dt>
+              <dd data-dialog-spec="paper">Cotton Rag 320gsm</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt>Ink passes</dt>
+              <dd data-dialog-spec="ink">3 passes</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt>Finish</dt>
+              <dd data-dialog-spec="finish">Deckled edge</dd>
+            </div>
+            <div class="spec-list__row">
+              <dt>Turnaround</dt>
+              <dd data-dialog-spec="turnaround">5 working days</dd>
+            </div>
+          </dl>
+          <a
+            class="btn btn--primary poster-dialog__cta"
+            href="mailto:__PRESS_EMAIL__"
+            data-dialog-inquiry
+          >
+            Inquire about this print
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <symbol id="registration-target" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="20" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path
+            d="M 2 20 H 14 M 26 20 H 38 M 20 2 V 14 M 20 26 V 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="grain" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="paper-grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="3"
+            stitchTiles="stitch"
+            seed="7"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#paper-grain)" />
+      </svg>
+    </div>
+  </body>
+</html>

@@ -4,6 +4,14 @@ node_modules/
 # Build output
 dist/
 
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+
+# Local npm cache (sandboxed environments)
+.npm-cache/
+
 # Logs
 *.log
 npm-debug.log*

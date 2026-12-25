@@ -1,6 +1,6 @@
 # Press: Project Plan
 
-**Status:** Planning complete, ready for review before implementation.
+**Status:** Implemented; this plan remains the source of truth.
 **Date:** 2026-12-25
 
 ## 1. Summary
@@ -60,6 +60,7 @@ The site is static. There is no backend, CMS, cart, or real-time pricing.
 | `--paper` | `#F4F1EA` | Base ground, sheet stock, light text on ink |
 | `--ink` | `#141413` | Primary text, key ink, dark poster grounds |
 | `--vermilion` | `#D94B2B` | First spot ink, highlights, off-register warning |
+| `--vermilion-on-ink` | `#E8613F` | Off-register readout value on the ink readout; a lighter vermilion tint that clears AA at small sizes |
 | `--cobalt` | `#1F4E79` | Second spot ink, links, focus states, blueprint ground |
 | `--ink-muted` | `#5E5A52` | Secondary text with sufficient contrast on paper |
 | `--ink-soft` | `rgba(20, 20, 19, 0.62)` | Decorative rules and non-essential marks only |
@@ -83,7 +84,7 @@ Contrast guardrails:
 
 Suggested scale:
 
-- Hero wordmark: `clamp(7rem, 27vw, 25rem)`, line-height around 0.78.
+- Hero wordmark: `clamp(7rem, 22vw, 22rem)`, line-height around 0.78 (sized to keep the press in the first viewport).
 - Section headings: `clamp(2.75rem, 6.5vw, 6.5rem)`, line-height around 0.9.
 - Poster titles: `clamp(1.5rem, 2.8vw, 2.5rem)`.
 - Body: `1rem` to `1.125rem`, line-height 1.55.
@@ -93,7 +94,7 @@ Fonts are bundled from Latin subsets only. No runtime request is made to Google 
 
 ### 4.3 Layout and print artifacts
 
-- A 12-column desktop grid, 6-column tablet grid, and 4-column mobile grid, with fluid gutters from `clamp(1rem, 4vw, 4rem)` and a 1600px maximum content width.
+- A 12-column desktop grid, 6-column tablet grid, and 4-column mobile grid, with fluid gutters from `clamp(1rem, 4vw, 4rem)` and a 1600px maximum content width. The poster archive, anatomy, and footer align to those columns; other sections use component grids on the same container.
 - Hairline rules use `1px solid var(--rule)`.
 - Every major section has corner crop marks, a small section index, and one registration target. These are decorative, non-interactive, and hidden from assistive technology.
 - A fixed paper-grain layer spans the viewport. It is an inline SVG using `feTurbulence`, rendered once, at `opacity: 0.035`, with `pointer-events: none`. It does not animate and sits below the top-layer dialog.
@@ -153,6 +154,7 @@ The SVG is a stylized side elevation of a cylinder press:
 - Four registration rollers across the top, each with a target mark.
 - Impression cylinder and platen in the center.
 - Delivery tray on the right.
+- A small pressure gauge beside the impression cylinder.
 - A sheet that travels left to right across the platen.
 - Three stacked ink bands for ink, vermilion, and cobalt. Clip and transform reveals shift the active color rhythmically instead of animating fill colors.
 
@@ -176,7 +178,7 @@ Scroll beats use normalized progress from 0 to 1:
 | 0.00 to 0.06 | Hold | Blank stock stack waits at the feeder | `FEED`, `000 PSI`, `0.00 mm` |
 | 0.06 to 0.28 | Raw stock feed | Sheets slide and settle onto the platen | Pressure ramps `000` to `120 PSI`, register stays `0.00 mm` |
 | 0.28 to 0.36 | Plates ready | Four plates appear and the stage tilts into view | Pressure returns to `000 PSI` |
-| 0.36 to 0.62 | Separation | Plates fan out along X, Y, and Z | Register climbs `0.00` to `18.00 mm`; the value turns vermilion while off-register |
+| 0.36 to 0.62 | Separation | Plates fan out along X, Y, and Z | Register climbs `0.00` to `18.00 mm`; the value turns to the lighter vermilion on-ink tint while off-register |
 | 0.62 to 0.68 | Hold | Exploded plates stay readable | Register holds `18.00 mm` |
 | 0.68 to 0.86 | Registration | Plates snap back to perfect overlap | Register falls `18.00` to `0.00 mm` |
 | 0.86 to 0.92 | Impression | Pressure builds and the final print sharpens | Pressure rises `000` to `420 PSI` |
@@ -307,7 +309,7 @@ Artwork rules:
 - No external fonts, image tags, bitmaps, or filters that require network access.
 - Each SVG art piece has a paper ground and fills its sheet edge to edge.
 - `mix-blend-mode: multiply` is used for the manifesto overprint and the anatomy plate registration. No other poster depends on blend modes for legibility.
-- The Night Signal Canvas caches its static background and type on an offscreen canvas, then redraws only the animated curves over that base. Text is drawn after `document.fonts.ready`.
+- The Night Signal Canvas caches its static background and type on an offscreen canvas, then redraws only the animated curves over that base. It draws a fallback base immediately and rebuilds the cached type layer after `document.fonts.ready`.
 - The other five posters are inline SVG. Only Night Signal uses Canvas and `requestAnimationFrame`.
 
 ## 7. Motion and interaction rules
@@ -389,6 +391,7 @@ Press/
     art/
       types.ts
       rng.ts
+      svg.ts
       press-machine.ts
       anatomy-plates.ts
       bauhaus.ts
@@ -430,7 +433,7 @@ Press/
 
 All poster generators expose the same small contract so `showcase.ts` and `poster-dialog.ts` do not need to know whether an artwork is SVG or Canvas.
 
-- A generator is mounted into a host element for a given artboard.
+- A generator is mounted into a host element for a given artboard and the shared reduced-motion preference detected by `src/modules/motion.ts`.
 - It returns a handle with `destroy()` and, for Canvas work, any internal resize or visibility control it needs.
 - SVG generators render markup from the logical artboard. They are remounted when the aspect ratio changes.
 - Canvas generators own their renderer, but the module that mounts them owns when they start, stop, and are destroyed.
@@ -440,6 +443,7 @@ All poster generators expose the same small contract so `showcase.ts` and `poste
 
 - `tsconfig.json`: strict TypeScript, `ESNext` modules, bundler resolution, DOM libraries, Vite client types, and Node types for config and tests. Typecheck covers `src` and `tests`.
 - Vite scripts: `dev`, `build`, `preview`, `typecheck`, and `test:e2e`.
+- A small Vite HTML transform injects the static press frame, the finished anatomy plate stack, the shared site config (email, brand, nav, custom limits), and the initial format readout into `index.html`, so the static page is complete without JavaScript.
 - Remove the old `start` script and the `src/index.ts` CLI entry point.
 - `.gitignore`: keep `dist/` and `node_modules/`, and ignore Playwright artifacts (`test-results/`, `playwright-report/`, `blob-report/`).
 - Playwright uses the production build through `vite preview`, not the dev server. The e2e script builds before running tests.

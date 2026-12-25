@@ -1,0 +1,35 @@
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 120ms;
+    --dur-mid: 160ms;
+    --dur-slow: 200ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sheet,
+  .stock-swatch,
+  .stock-row > :first-child::before,
+  .stock-row::before {
+    transition: none;
+  }
+
+  .poster-card:hover .poster-sheet,
+  .poster-card:focus-visible .poster-sheet,
+  .stock-row:hover .stock-swatch {
+    transform: none;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+
+  .anatomy__tilt,
+  .anatomy-plate,
+  .anatomy__sheet,
+  .anatomy__contrast {
+    transform: none !important;
+  }
+}
